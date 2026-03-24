@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <title>Advance Counter App</title>
+</head>
+
+<body class="bg-gray-100 flex items-center justify-center min-h-screen">
+    <section class="w-[1440px] flex flex-col items-center justify-center">
+        <!-- Title -->
+        <h1 class="text-4xl text-center font-semibold text-[#808080] mb-[43px]">
+            Advance Counter app
+        </h1>
+
+        <!-- Card -->
+        <div class="bg-white w-[400px] items-center justify-center  rounded-xl shadow-lg p-6 text-center">
+
+
+            <!-- Counter -->
+            <p id="count" class="text-4xl font-normal mt-[33px] mb-[36px]">0</p>
+
+            <!-- Buttons -->
+            <div class="flex justify-center gap-4 mb-4">
+
+                <!-- Add One -->
+                <button onclick="increment()"
+                    class="px-6 py-2 w-[138px] h-[45px] font-semibold border border-blue-500 text-blue-500 rounded-md hover:bg-blue-50 transition">
+                    Add One
+                </button>
+
+                <!-- Save -->
+                <button onclick="save()"
+                    class="px-6 py-2 w-[138px] h-[45px] font-semibold bg-gradient-to-r from-blue-500 to-blue-700 text-white rounded-md hover:opacity-90 transition">
+                    Save
+                </button>
+
+            </div>
+
+            <!-- Previous -->
+            <p class="text-gray-500 text-base mb-[14px]">Previous values</p>
+            <p id="previous" class="text-gray-700 text-base mb-[10px]">10, 20, 15</p>
+
+        </div>
+
+        <!-- JS -->
+        <script>
+            let count = 0;
+            let history = [10, 20, 15]; // store previous values
+
+            function increment() {
+                count++;
+                document.getElementById("count").innerText = count;
+            }
+
+            function save() {
+                history.push(count); // add new value
+
+                // keep only last 3 values
+                if (history.length > 3) {
+                    history.shift(); // remove first (oldest)
+                }
+
+                // show values
+                document.getElementById("previous").innerText = history.join(", ");
+
+                // reset count
+                count = 0;
+                document.getElementById("count").innerText = count;
+            }
+        </script>
+</body>
+
+</html>
